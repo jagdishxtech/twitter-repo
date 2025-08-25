@@ -1,0 +1,221 @@
+# Create a comprehensive HTML cheat sheet with examples and live output for each tag the user listed.
+# It will save as /mnt/data/html_tag_examples.html
+
+from textwrap import dedent
+
+html_content = dedent(r"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HTML Tags — Examples & Live Output</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #131a33;
+    --ink: #e9eefc;
+    --muted: #9fb0d3;
+    --accent: #7aa2ff;
+    --code: #0b152b;
+    --ok: #66d9a8;
+    --warn: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #0b1020 0%, #0a0f1e 100%); color: var(--ink);
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 1rem; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; color: var(--accent); }
+  p, li { line-height: 1.6; }
+  .tldr { color: var(--muted); margin-bottom: 1.5rem; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: .5rem; margin: 1rem 0 2rem; }
+  .toc a { display: block; padding: .5rem .7rem; border-radius: .6rem; background: #0f1840; color: var(--ink); text-decoration: none; border: 1px solid #243159; }
+  .grid {
+    display: grid; grid-template-columns: 1fr; gap: 1rem;
+  }
+  @media (min-width: 880px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--card); border: 1px solid #243159; border-radius: 1rem; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .row { display: contents; }
+  .header {
+    padding: .75rem 1rem; font-weight: 700; background: linear-gradient(90deg, #1a2550, #161f42);
+    border-bottom: 1px solid #1a2750;
+  }
+  .pane { padding: 1rem; }
+  .label { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+  .code {
+    background: var(--code); padding: 1rem; border-radius: .6rem; overflow: auto; border: 1px solid #1a2750;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    white-space: pre; tab-size: 2;
+  }
+  .out {
+    padding: 1rem; background: #0f1840; border: 1px dashed #2b3f76; border-radius: .6rem; min-height: 60px;
+  }
+  .note { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+  .pill { display: inline-block; padding: .15rem .5rem; border-radius: 999px; background: #10204a; border: 1px solid #2b3f76; color: var(--ink); font-size: .75rem; }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+  .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0f1840; border: 1px solid #2b3f76; padding: .1rem .35rem; border-radius: .35rem; }
+  .grid .card:nth-child(odd) .header { background: linear-gradient(90deg, #1d2a59, #18224a); }
+  .grid .card:nth-child(even) .header { background: linear-gradient(90deg, #1b2857, #162149); }
+  .warnbox { padding: .6rem .8rem; border-left: 3px solid var(--warn); background: #2a2108; color: #ffe6a3; border-radius: .4rem; }
+  .okbox { padding: .6rem .8rem; border-left: 3px solid var(--ok); background: #0f2a22; color: #c5ffe7; border-radius: .4rem; }
+  a { color: #9fc1ff; }
+  .sticky-top { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(11,16,32,.95), rgba(11,16,32,.65)); padding: .5rem 0 1rem; backdrop-filter: blur(6px); border-bottom: 1px solid #1a2750; }
+  .taghead { display:flex; align-items:center; gap:.6rem; }
+  .sample-box { padding:.4rem .6rem; border:1px solid #2b3f76; border-radius:.4rem; display:inline-block; background:#0f1840; }
+</style>
+</head>
+<body>
+  <div class="sticky-top">
+    <h1>HTML Tags — Examples & Live Output</h1>
+    <p class="tldr">Each card shows a minimal example (left) and its live output (right). Use this to learn by seeing both the code and the result.</p>
+    <div class="toc" id="toc"></div>
+  </div>
+
+  <div class="grid" id="cards">
+    <!-- Cards are inserted by script -->
+  </div>
+
+<script>
+  const ITEMS = [
+    {tag:'a', title:'Link', code:`<a href="#" title="Goes nowhere">Click me</a>`, note:'Use href to point to a URL.'},
+    {tag:'abbr', title:'Abbreviation', code:`<abbr title="World Health Organization">WHO</abbr>`},
+    {tag:'address', title:'Address', code:`<address>123 Web St.<br>HTML City</address>`},
+    {tag:'article', title:'Article', code:`<article><h3>News</h3><p>Independent, reusable content.</p></article>`},
+    {tag:'aside', title:'Aside', code:`<aside><p>Sidebar info, tips, ads.</p></aside>`},
+    {tag:'audio', title:'Audio', code:`<audio controls><source src="" type="audio/mp3">Your browser can’t play audio.</audio>`, note:'Add a valid source to play.'},
+    {tag:'b', title:'Bold (stylistic)', code:`This is <b>bold</b> text.`},
+    {tag:'bdi', title:'BiDi Isolate', code:`<bdi>اسم</bdi> (username)`},
+    {tag:'bdo', title:'BiDi Override', code:`<bdo dir="rtl">abc 123</bdo>`},
+    {tag:'blockquote', title:'Blockquote', code:`<blockquote cite="#"><p>Long quoted text block.</p></blockquote>`},
+    {tag:'br', title:'Line Break', code:`Line 1<br>Line 2`},
+    {tag:'button', title:'Button', code:`<button type="button" onclick="alert('Clicked!')">Click</button>`},
+    {tag:'canvas', title:'Canvas', code:`<canvas id="cv" width="120" height="60"></canvas>\n<script>const c=document.getElementById('cv');const x=c.getContext('2d');x.fillStyle='#7aa2ff';x.fillRect(10,10,100,40);</script>`, note:'Draw with JS.'},
+    {tag:'cite', title:'Cite', code:`<cite>“The C Programming Language”</cite>`},
+    {tag:'code', title:'Code', code:`Use <code>console.log('hi')</code> inside text.`},
+    {tag:'data', title:'Data', code:`<data value="91">Ninety-one</data>`},
+    {tag:'datalist', title:'Datalist', code:`<input list="browsers"><datalist id="browsers"><option value="Chrome"><option value="Firefox"><option value="Edge"></datalist>`},
+    {tag:'del', title:'Deleted', code:`Price: <del>₹999</del> ₹699`},
+    {tag:'details', title:'Details', code:`<details><summary>More info</summary><p>Hidden content revealed on toggle.</p></details>`},
+    {tag:'dfn', title:'Definition', code:`<p><dfn>API</dfn> — Application Programming Interface.</p>`},
+    {tag:'dialog', title:'Dialog', code:`<dialog open><p>Hello from a dialog!</p></dialog>`},
+    {tag:'div', title:'Div', code:`<div class="sample-box">Generic block container</div>`},
+    {tag:'dl', title:'Description List', code:`<dl><dt>HTML</dt><dd>Markup language</dd><dt>CSS</dt><dd>Styles</dd></dl>`},
+    {tag:'em', title:'Emphasis', code:`This is <em>important</em>.`},
+    {tag:'embed', title:'Embed', code:`<embed src="" type="application/pdf">`, note:'Needs a valid src to display.'},
+    {tag:'fieldset', title:'Fieldset', code:`<fieldset><legend>Login</legend><label>User <input></label></fieldset>`},
+    {tag:'figure', title:'Figure', code:`<figure><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%237aa2ff'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='14'%3EImage%3C/text%3E%3C/svg%3E"><figcaption>Figure caption</figcaption></figure>`},
+    {tag:'footer', title:'Footer', code:`<footer><small>© 2025 My Site</small></footer>`},
+    {tag:'form', title:'Form', code:`<form onsubmit="return false"><label>Name <input required></label> <button>Submit</button></form>`},
+    {tag:'h1-h6', title:'Headings', code:`<h1>H1</h1><h2>H2</h2><h3>H3</h3><h4>H4</h4><h5>H5</h5><h6>H6</h6>`},
+    {tag:'header', title:'Header', code:`<header><h3>Site Title</h3><nav><a href="#">Home</a></nav></header>`},
+    {tag:'hgroup', title:'HGroup', code:`<hgroup><h1>Article</h1><h2 class="note">Subtitle grouped</h2></hgroup>`},
+    {tag:'hr', title:'Horizontal Rule', code:`Above<hr>Below`},
+    {tag:'i', title:'Italic (stylistic)', code:`This is <i>italic</i>.`},
+    {tag:'iframe', title:'iFrame', code:`<iframe srcdoc="<p>Inline frame content</p>" width="220" height="80"></iframe>`},
+    {tag:'img', title:'Image', code:`<img alt="Placeholder" width="160" height="80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%239fb0d3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='black' font-size='14'%3EIMG%3C/text%3E%3C/svg%3E">`},
+    {tag:'input', title:'Input', code:`<input type="text" placeholder="Type here">`},
+    {tag:'ins', title:'Inserted', code:`Price: ₹699 <ins>Now ₹499</ins>`},
+    {tag:'kbd', title:'Keyboard', code:`Press <kbd>Ctrl</kbd> + <kbd>C</kbd>`},
+    {tag:'label', title:'Label', code:`<label>Email <input type="email"></label>`},
+    {tag:'main', title:'Main', code:`<main><p>Main content area.</p></main>`},
+    {tag:'map', title:'Image Map', code:`<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%237aa2ff'/%3E%3C/svg%3E" usemap="#m"><map name="m"><area shape="rect" coords="10,10,80,70" href="#" alt="box"></map>`},
+    {tag:'mark', title:'Mark', code:`This is <mark>highlighted</mark>.`},
+    {tag:'math', title:'MathML (basic)', code:`<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>y</mi></mrow></math>`, note:'MathML support varies by browser.'},
+    {tag:'menu', title:'Menu', code:`<menu><li>Item A</li><li>Item B</li></menu>`},
+    {tag:'meter', title:'Meter', code:`<meter min="0" max="100" value="70">70%</meter>`},
+    {tag:'nav', title:'Nav', code:`<nav><a href="#">Home</a> · <a href="#">Docs</a></nav>`},
+    {tag:'noscript', title:'NoScript', code:`<noscript>JavaScript is disabled.</noscript>`},
+    {tag:'object', title:'Object', code:`<object data="" type="application/pdf" width="180" height="60">No object.</object>`},
+    {tag:'ol', title:'Ordered List', code:`<ol><li>First</li><li>Second</li></ol>`},
+    {tag:'output', title:'Output', code:`<form oninput="res.value = parseInt(a.value)+parseInt(b.value)"><input id="a" type="number" value="1"> + <input id="b" type="number" value="2"> = <output name="res">3</output></form>`},
+    {tag:'picture', title:'Picture', code:`<picture><source media="(min-width:650px)" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%237aa2ff'/%3E%3C/svg%3E"><img alt="fallback" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%239fb0d3'/%3E%3C/svg%3E"></picture>`},
+    {tag:'progress', title:'Progress', code:`<progress max="100" value="45">45%</progress>`},
+    {tag:'q', title:'Quote (inline)', code:`He said <q>Hello</q>.`},
+    {tag:'ruby', title:'Ruby', code:`<ruby>漢<rt>hàn</rt></ruby>`},
+    {tag:'s', title:'Strikethrough', code:`<s>Old price</s> New price`},
+    {tag:'script', title:'Script', code:`<script>document.currentScript.insertAdjacentHTML('afterend','<span class=ok> Script ran ✓</span>');</script>`},
+    {tag:'search', title:'Search (proposal)', code:`<search><form role="search"><input placeholder="Search..."></form></search>`, note:'Not widely implemented; you can use <form role="search"> instead.'},
+    {tag:'section', title:'Section', code:`<section><h4>Section title</h4><p>Grouped content.</p></section>`},
+    {tag:'select', title:'Select', code:`<label>City <select><option>Delhi</option><option>Mumbai</option></select></label>`},
+    {tag:'slot', title:'Slot (Web Components)', code:`<my-box>Default <span slot="title">Title</span> content.</my-box>\n<script>class MyBox extends HTMLElement{connectedCallback(){this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=\`<style>:host{display:block;border:1px solid #2b3f76;border-radius:.4rem;padding:.5rem}</style><div><strong><slot name="title"></slot></strong></div><div><slot></slot></div>\`;}} customElements.define('my-box',MyBox);</script>`},
+    {tag:'small', title:'Small', code:`<small>Fine print text</small>`},
+    {tag:'span', title:'Span', code:`<span class="sample-box">Inline box</span>`},
+    {tag:'strong', title:'Strong (important)', code:`<strong>Important text</strong>`},
+    {tag:'sub', title:'Subscript', code:`H<sub>2</sub>O`},
+    {tag:'sup', title:'Superscript', code:`x<sup>2</sup>`},
+    {tag:'svg', title:'SVG', code:`<svg width="120" height="60" viewBox="0 0 120 60"><rect width="120" height="60" fill="#7aa2ff"/><circle cx="60" cy="30" r="20" fill="white"/></svg>`},
+    {tag:'table', title:'Table', code:`<table border="1" cellpadding="4"><tr><th>Item</th><th>Qty</th></tr><tr><td>Apples</td><td>3</td></tr></table>`},
+    {tag:'template', title:'Template', code:`<template id="tpl"><p class="ok">Cloned from template!</p></template><div id="here"></div><script>const t=document.getElementById('tpl');document.getElementById('here').append(t.content.cloneNode(true));</script>`},
+    {tag:'textarea', title:'Textarea', code:`<textarea rows="2" cols="22">Multiline text</textarea>`},
+    {tag:'time', title:'Time', code:`<time datetime="2025-08-19">Aug 19, 2025</time>`},
+    {tag:'u', title:'Underline', code:`<u>Underlined</u>`},
+    {tag:'ul', title:'Unordered List', code:`<ul><li>One</li><li>Two</li></ul>`},
+    {tag:'var', title:'Variable', code:`<var>x</var> = 42`},
+    {tag:'video', title:'Video', code:`<video controls width="200"><source src="" type="video/mp4">No video source.</video>`},
+    {tag:'wbr', title:'Word Break', code:`SuperLongUnbreakable<wbr>Word`},
+    // Autonomous custom elements (example)
+    {tag:'custom-element', title:'Autonomous Custom Element', code:`<hello-card></hello-card>\n<script>class HelloCard extends HTMLElement{connectedCallback(){this.innerHTML='<div class="okbox">Hello from <code>&lt;hello-card&gt;</code>!</div>';}} customElements.define('hello-card', HelloCard);</script>`, note:'Define with customElements.define()'}
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  const tocEl = document.getElementById('toc');
+
+  ITEMS.forEach(({tag, title, code, note}) => {
+    const id = 'tag-' + tag.replace(/[^a-z0-9\-]/gi,'_');
+    const row = document.createElement('div');
+    row.className = 'row';
+    // card: example
+    const c1 = document.createElement('div');
+    c1.className = 'card';
+    c1.id = id + '-example';
+    c1.innerHTML = `
+      <div class="header taghead"><span class="pill">&lt;${tag}&gt;</span> ${title} — Example</div>
+      <div class="pane">
+        <div class="label">HTML</div>
+        <pre class="code"></pre>
+        ${note ? `<div class="note">${note}</div>` : ''}
+      </div>
+    `;
+    // card: output
+    const c2 = document.createElement('div');
+    c2.className = 'card';
+    c2.id = id + '-output';
+    c2.innerHTML = `
+      <div class="header taghead"><span class="pill">Output</span> ${title}</div>
+      <div class="pane">
+        <div class="out"></div>
+      </div>
+    `;
+    cardsEl.appendChild(c1);
+    cardsEl.appendChild(c2);
+
+    // fill code and output safely
+    const codeEl = c1.querySelector('.code');
+    codeEl.textContent = code;
+    const outEl = c2.querySelector('.out');
+    outEl.innerHTML = code;
+
+    // add to toc
+    const a = document.createElement('a');
+    a.href = '#' + id + '-example';
+    a.textContent = `<${tag}> ${title}`;
+    tocEl.appendChild(a);
+  });
+</script>
+</body>
+</html>
+""")
+
+path = "/mnt/data/html_tag_examples.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+path
